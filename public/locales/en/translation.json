@@ -1,18 +1,25 @@
 {
-  "slogan": "See your financial future with clarity and security.",
+  "slogan": "See your financial future clearly and confidently.",
   "loading": "Loading...",
   "transactionType": {
     "income": "Income",
     "expense": "Expense",
+    "others": "Other expenses",
     "fixedExpense": "Fixed expense",
     "daily": "Daily spending",
     "investment": "Investment"
   },
-  "monthStatus": {
-    "green": "Above target",
-    "greenWithInvestment": "Above target considering the total amount invested",
-    "yellow": "Below target",
-    "red": "Negative balance"
+  "financePage": {
+    "title": "Finances"
+  },
+  "profilePage": {
+    "title": "Profile settings",
+    "name": "Name",
+    "email": "Email",
+    "savingTarget": "Monthly savings goal",
+    "dailyCost": "Projected daily spending",
+    "save": "Save changes",
+    "logOut": "Sign out"
   },
   "statuses": {
     "above": {
@@ -34,10 +41,38 @@
       "short": "Create month"
     }
   },
+  "daySummary": {
+    "balance": "Daily balance",
+    "expected": "Projected daily spending",
+    "expectedDescription": "Amount planned for spending"
+  },
   "monthSummary": {
-    "dailyBalance": "Daily balance",
-    "dailyCost": "Estimated/day",
-    "analysis": "View monthly analysis"
+    "balance": "Month-end balance",
+    "transactionTotals": "Transaction totals",
+    "dailyPlan": {
+      "title": "Daily plan",
+      "label": "Planned",
+      "averageSpent": "Average daily spending",
+      "fromRegistered": "of the planned amount",
+      "elapsedDays_one": "{{count}} day elapsed",
+      "elapsedDays_other": "{{count}} days elapsed",
+      "monthDays_one": "{{count}} day of the month",
+      "monthDays_other": "{{count}} days of the month",
+      "below": "below",
+      "above": "above",
+      "equal": "equal to"
+    },
+    "costOfLiving": {
+      "title": "Cost of living",
+      "label": "Monthly total",
+      "legend": "Fixed expenses + actual daily spending + projected spending for future days"
+    },
+    "investments": {
+      "title": "Investments",
+      "total": "Monthly total",
+      "description": "Amount saved toward the monthly goal",
+      "progress": "{{progress}}% of the monthly goal of {{target}}"
+    }
   },
   "modal": {
     "actions": {
@@ -49,89 +84,57 @@
       "register": "Save transaction",
       "description": "Description",
       "date": "Date",
-      "value": "Value",
+      "value": "Amount",
       "type": "Type",
-      "recurrent": "Recurrent"
+      "recurrent": "Recurring"
     },
     "info": {
-      "title": "Informations",
-      "green": "Balance above the set goal",
+      "title": "Information",
+      "green": "Balance is above the set goal",
       "red": "Negative balance",
-      "yellow": "Balance below the set goal"
+      "yellow": "Balance is below the set goal"
     },
     "profile": {
       "title": "Profile"
     },
-    "selectTransaction": {
-      "title": "Select a transaction to edit",
-      "description": "Description",
-      "value": "Amount",
-      "button": "Finish"
-    },
     "deleteTransaction": {
       "title": "Delete transaction",
-      "p1": "Confirm deletion of the transaction: ",
-      "p2": "With a total value of ",
-      "recurrent": "Delete recurrence",
+      "p1": "Confirm deletion of the transaction:",
+      "p2": "Total amount:",
+      "recurrent": "Delete recurring transactions",
       "saveButton": "Confirm"
-    },
-    "monthlyAnalysis": {
-      "title": "Monthly analysis",
-      "subTitle": "Financial summary of",
-      "status": "Status of the month",
-      "income": "Total income",
-      "expense": "Total expense",
-      "daily": "Total daily",
-      "performance": "Daily average",
-      "invested": "Total invested",
-      "dailyProjected": "Projected daily expenses",
-      "realDailyExpense": "Real"
     }
   },
   "login": {
-    "title": "Log in to Pé de Meia",
+    "title": "Sign in to Pé de Meia",
     "button": "Sign in with Google"
   },
   "welcome": {
     "title": "Complete your registration",
     "name": "Name",
-    "email": "E-mail",
+    "email": "Email",
     "savingTarget": "Monthly savings goal",
-    "dailyCost:": "Daily cost projected",
+    "dailyCost": "Projected daily spending",
     "button": "Complete registration",
-    "dailyCostHint": "Expense calculated based on the \naverage of the last three months. \nTo get started, provide an average daily income \nthat does not include fixed expenses."
+    "dailyCostHint": "This amount is calculated from the average of the last three months. To get started, enter your average daily spending, excluding fixed expenses."
   },
-  "navBar": {
-    "monthlySummary": "Monthly summary",
-    "investments": "Investments"
-  },
-  "tooltips": {
-    "addTransaction": "Add transaction",
-    "info": "Informations",
-    "profile": "Profile",
-    "logout": "Log out",
-    "balance": "Day balance",
-    "dailyCost": "Daily spending calculated based on previous months"
-  },
-  "investments": {
-    "total": "Total invested:",
-    "goal": "Goal:"
+  "tabbar": {
+    "finance": "Finances",
+    "calendar": "Calendar",
+    "profile": "Profile"
   },
   "errors": {
     "user": {
-      "loginRequest": "Email and password are required",
-      "userNotFound": "Username or password are incorrect",
-      "incorrectPassword": "Username or password are incorrect",
-      "emailAlreadyRegister": "Email already registered",
-      "registerRequest": "Please fill in all fields to complete the registration"
+      "userNotFound": "User not found",
+      "insufficientData": "Fill in all required fields"
     },
     "month": {
       "required": "You must provide a month to retrieve transactions",
-      "alreadyExist": "Month already registered for user",
+      "alreadyExist": "This month is already registered for the user",
       "fieldRequired": "All fields are required"
     },
     "transaction": {
-      "fieldRequired": "All fields must be filled in to register a transaction"
+      "fieldRequired": "Fill in all fields to register a transaction"
     }
   }
 }

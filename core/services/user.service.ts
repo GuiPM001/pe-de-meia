@@ -14,7 +14,7 @@ const create = async (request: RegisterRequest, locale: SupportedLocale) => {
   const { name, email, savingTarget, dailyCost } = request;
 
   if (!savingTarget || !dailyCost) {
-    throw new Error(t(locale, "errors.user.insuficientData"));
+    throw new Error(t(locale, "errors.user.insufficientData"));
   }
 
   await connectMongo();

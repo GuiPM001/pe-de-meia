@@ -13,19 +13,13 @@
     "title": "Finanças"
   },
   "profilePage": {
-    "title": "Configurações do Perfil",
+    "title": "Configurações do perfil",
     "name": "Nome",
     "email": "E-mail",
     "savingTarget": "Meta de economia mensal",
     "dailyCost": "Gasto diário previsto",
     "save": "Salvar alterações",
     "logOut": "Sair da conta"
-  },
-  "monthStatus": {
-    "green": "Acima da meta",
-    "greenWithInvestment": "Acima da meta somando o total investido",
-    "yellow": "Abaixo da meta",
-    "red": "Saldo negativo"
   },
   "statuses": {
     "above": {
@@ -50,7 +44,7 @@
   "daySummary": {
     "balance": "Saldo do dia",
     "expected": "Gasto diário previsto",
-    "expectedDescription": "Valor previsto que será gasto"
+    "expectedDescription": "Valor previsto para gastar"
   },
   "monthSummary": {
     "balance": "Saldo final do mês",
@@ -58,7 +52,7 @@
     "dailyPlan": {
       "title": "Planejamento diário",
       "label": "Previsto",
-      "averageSpent": "Diário médio gasto",
+      "averageSpent": "Média de gastos diários",
       "fromRegistered": "do valor previsto",
       "elapsedDays_one": "{{count}} dia decorrido",
       "elapsedDays_other": "{{count}} dias decorridos",
@@ -71,12 +65,12 @@
     "costOfLiving": {
       "title": "Custo de vida",
       "label": "Total do mês",
-      "legend": "Fixas + diário realizado + previsto dos dias futuros"
+      "legend": "Despesas fixas + gastos diários realizados + previsão para os dias futuros"
     },
     "investments": {
       "title": "Investimentos",
       "total": "Total do mês",
-      "description": "Guardado em relação à meta mensal",
+      "description": "Valor guardado em relação à meta mensal",
       "progress": "{{progress}}% da meta mensal de {{target}}"
     }
   },
@@ -103,30 +97,12 @@
     "profile": {
       "title": "Perfil"
     },
-    "selectTransaction": {
-      "title": "Selecione uma transação para editar",
-      "description": "Descrição",
-      "value": "Valor",
-      "button": "Concluir"
-    },
     "deleteTransaction": {
-      "title": "Excluir Transação",
-      "p1": "Confirmar exclusão da transação: ",
-      "p2": "Com valor total de ",
+      "title": "Excluir transação",
+      "p1": "Confirme a exclusão da transação:",
+      "p2": "Valor total:",
       "recurrent": "Excluir recorrência",
       "saveButton": "Confirmar"
-    },
-    "monthlyAnalysis": {
-      "title": "Análise do mês",
-      "subTitle": "Resumo financeiro de",
-      "status": "Status do mês",
-      "income": "Total entrada",
-      "expense": "Total saída",
-      "daily": "Total diário",
-      "performance": "Diário médio",
-      "invested": "Total investido",
-      "dailyProjected": "Gasto diário previsto",
-      "realDailyExpense": "Real"
     }
   },
   "login": {
@@ -140,44 +116,25 @@
     "savingTarget": "Meta de economia mensal",
     "dailyCost": "Gasto diário previsto",
     "button": "Concluir cadastro",
-    "dailyCostHint": "Gasto calculado com base na  média dos últimos três meses.  Para começar, informe um  valor médio diário que você  tem sem considerar os gastos fixos"
-  },
-  "navBar": {
-    "monthlySummary": "Resumo mensal",
-    "investments": "Investimentos"
-  },
-  "tooltips": {
-    "addTransaction": "Adicionar transação",
-    "info": "Informações",
-    "profile": "Perfil",
-    "logout": "Sair",
-    "balance": "Saldo do dia",
-    "dailyCost": "Gasto diário calculado com base nos meses anteriores"
-  },
-  "investments": {
-    "total": "Total investido:",
-    "goal": "Meta:"
-  },
-  "errors": {
-    "user": {
-      "loginRequest": "Email e senha obrigatórios",
-      "userNotFound": "Usuário ou senha estão incorretos",
-      "incorrectPassword": "Usuário ou senha estão incorretos",
-      "emailAlreadyRegister": "E-mail já cadastrado",
-      "registerRequest": "Preencha todos os campos para concluir o cadastro"
-    },
-    "month": {
-      "required": "É necessario informar um més para retornar as transações",
-      "alreadyExist": "Mês ja cadastrado para usuario",
-      "fieldRequired": "Todos os campos são obrigatórios"
-    },
-    "transaction": {
-      "fieldRequired": "É necessario preencher todos os campos para cadastrar uma transação"
-    }
+    "dailyCostHint": "Gasto calculado com base na média dos últimos três meses. Para começar, informe um valor médio diário sem considerar os gastos fixos."
   },
   "tabbar": {
     "finance": "Finanças",
     "calendar": "Calendário",
     "profile": "Perfil"
+  },
+  "errors": {
+    "user": {
+      "userNotFound": "Usuário não encontrado",
+      "insufficientData": "Preencha todos os campos obrigatórios"
+    },
+    "month": {
+      "required": "É necessário informar um mês para buscar as transações",
+      "alreadyExist": "Este mês já está cadastrado para o usuário",
+      "fieldRequired": "Todos os campos são obrigatórios"
+    },
+    "transaction": {
+      "fieldRequired": "Preencha todos os campos para cadastrar uma transação"
+    }
   }
 }
