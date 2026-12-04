@@ -18,7 +18,7 @@ export default function MonthSelector() {
     if (!months.length || !monthSelected?.id || !profile?._id) return;
 
     if (transactions === null || transactions[0]?.idMonth !== monthSelected.id) {
-      getTransactions(monthSelected.id, profile._id);
+      getTransactions(monthSelected.id);
     }
   }, [monthSelected, profile._id, months]);
 

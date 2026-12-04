@@ -3,18 +3,11 @@
 import { ReactNode, useEffect } from "react";
 import { I18nextProvider } from "react-i18next";
 import i18n from "@/lib/i18n";
-import { MonthProvider } from "../context/MonthContext";
 import { useParams } from "next/navigation";
 import { ProfileProvider } from "../context/ProfileContext";
-import { TransactionProvider } from "../context/TransactionContext";
-import { TransactionModalProvider } from "../context/TransactionModalContext";
 import { SessionProvider } from "next-auth/react";
 
-export function ClientProviders({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export function ClientProviders({ children }: { children: ReactNode }) {
   const { locale } = useParams();
 
   useEffect(() => {
@@ -26,13 +19,7 @@ export function ClientProviders({
   return (
     <SessionProvider>
       <I18nextProvider i18n={i18n}>
-        <ProfileProvider>
-          <MonthProvider>
-            <TransactionProvider>
-              <TransactionModalProvider>{children}</TransactionModalProvider>
-            </TransactionProvider>
-          </MonthProvider>
-        </ProfileProvider>
+        <ProfileProvider>{children}</ProfileProvider>
       </I18nextProvider>
     </SessionProvider>
   );

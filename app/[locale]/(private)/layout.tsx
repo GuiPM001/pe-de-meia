@@ -1,11 +1,13 @@
 "use client";
 
-import { ReactNode } from "react";
 import Wrapper from "@/components/ui/wrapper";
-import { TabNavProvider, useTabNav } from "@/app/context/TabNavContext";
 import HomePage from "./(calendar)/page";
 import FinancePage from "./finance/page";
 import ProfilePage from "./profile/page";
+import { TabNavProvider, useTabNav } from "@/app/context/TabNavContext";
+import { MonthProvider } from "@/app/context/MonthContext";
+import { TransactionProvider } from "@/app/context/TransactionContext";
+import { TransactionModalProvider } from "@/app/context/TransactionModalContext";
 
 function PrivatePages() {
   const { tab } = useTabNav();
@@ -25,15 +27,16 @@ function PrivatePages() {
   );
 }
 
-export default function PrivateLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function PrivateLayout() {
   return (
-    <TabNavProvider>
-      <PrivatePages />
-      <div className="hidden">{children}</div>
-    </TabNavProvider>
+    <MonthProvider>
+      <TransactionProvider>
+        <TransactionModalProvider>
+          <TabNavProvider>
+            <PrivatePages />
+          </TabNavProvider>
+        </TransactionModalProvider>
+      </TransactionProvider>
+    </MonthProvider>
   );
 }

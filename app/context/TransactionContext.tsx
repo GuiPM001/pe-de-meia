@@ -17,20 +17,16 @@ interface TransactionContextProps {
   transactions: Transaction[] | null;
   isLoading: boolean;
   setTransactions: (transactions: Transaction[]) => void;
-  getTransactions: (
-    idMonth: string,
-    idUser: string,
-    signal?: AbortSignal,
-  ) => Promise<void>;
+  getTransactions: (idMonth: string, signal?: AbortSignal) => Promise<void>;
   cancelTransactions: () => void;
 }
 
 const TransactionContext = createContext<TransactionContextProps>({
   transactions: null,
   isLoading: false,
-  setTransactions: () => { },
-  getTransactions: async () => { },
-  cancelTransactions: () => { },
+  setTransactions: () => {},
+  getTransactions: async () => {},
+  cancelTransactions: () => {},
 });
 
 export const TransactionProvider = ({ children }: { children: ReactNode }) => {
@@ -43,7 +39,7 @@ export const TransactionProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const getTransactions = useCallback(
-    async (idMonth: string, idUser: string, signal?: AbortSignal) => {
+    async (idMonth: string, signal?: AbortSignal) => {
       // Abort any pending transaction fetch
       abortControllerRef.current?.abort();
 
@@ -70,10 +66,7 @@ export const TransactionProvider = ({ children }: { children: ReactNode }) => {
         const response: Transaction[] = await api.get(
           `/transaction/get-by-id-month`,
           {
-            params: {
-              idMonth,
-              idUser,
-            },
+            params: { idMonth },
             signal: controller.signal,
           },
         );

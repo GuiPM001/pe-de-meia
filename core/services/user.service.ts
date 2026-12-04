@@ -9,6 +9,7 @@ import { SupportedLocale, t } from "@/lib/errorHandler";
 import { Transaction } from "../types/Transaction";
 import { getDaysFromMonthId, getDaysInMonth, getPastMonths } from "../utils/date";
 import "@/core/utils/date.extensions";
+import { isValidObjectId } from "mongoose";
 
 const create = async (request: RegisterRequest, locale: SupportedLocale) => {
   const { name, email, savingTarget, dailyCost } = request;
@@ -42,6 +43,20 @@ const update = async (request: Profile) => {
   user.savingTarget = savingTarget;
 
   await user.save();
+};
+
+const getById = async (id: string): Promise<Profile | null> => {
+  if (!isValidObjectId(id)) return null;
+  await connectMongo();
+
+  const user = await User.findById(id).lean<Profile>();
+
+  if (!user) return null;
+
+  return {
+    ...user,
+    _id: user._id.toString(),
+  };
 };
 
 const getByEmail = async (email: string): Promise<Profile | null> => {
@@ -130,6 +145,7 @@ const getAll = async () => {
 export const userService = {
   create,
   update,
+  getById,
   getByEmail,
   updateDailyCost,
   getAll,

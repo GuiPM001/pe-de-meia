@@ -19,7 +19,7 @@ export default function MonthSummary() {
     if (!monthSelected?.id || !profile?._id) return;
 
     if (transactions === null || transactions[0]?.idMonth !== monthSelected.id) {
-      getTransactions(monthSelected.id, profile._id);
+      getTransactions(monthSelected.id);
     }
   }, [monthSelected?.id, profile?._id, getTransactions]);
 

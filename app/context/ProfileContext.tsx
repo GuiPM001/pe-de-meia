@@ -41,12 +41,12 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
     }
 
     if (status === "authenticated" && session?.user) {
-      fetchProfile(session.user.email ?? "");
+      fetchProfile();
     }
   }, [status, session]);
 
-  const fetchProfile = async (email: string) => {
-    const response: Profile = await api.get(`/user?email=${email}`);
+  const fetchProfile = async () => {
+    const response: Profile = await api.get("/user");
     setProfile(response);
   }
 

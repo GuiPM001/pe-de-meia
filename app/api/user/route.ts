@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { userService } from "@/core/services/user.service";
 import { getRequestLocale } from "@/core/utils/locale";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
+import { getAuthenticatedUserId } from "@/core/utils/auth";
 
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url);
-    const email = searchParams.get("email") || '';
+    const idUser = await getAuthenticatedUserId(request);
+    if (!idUser) {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
     
-    const user = await userService.getByEmail(email);
+    const user = await userService.getById(idUser);
 
     return NextResponse.json(user, { status: 200 });
   } catch (error: unknown) {
@@ -20,9 +21,7 @@ export async function GET(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    const idUser = session?.user?.id;
-
+    const idUser = await getAuthenticatedUserId(request);
     if (!idUser) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
