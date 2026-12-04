@@ -18,10 +18,16 @@ export const authOptions: AuthOptions = {
     async signIn() {
       return true;
     },
-    async jwt({ token, user, account, trigger, session }) {
-      if (trigger === "update" && session) {
-        token.userId = session.userId;
-        token.exists = session.exists;
+    async jwt({ token, user, account, trigger }) {
+      if (trigger === "update" && token.email) {
+        await connectMongo();
+
+        const dbUser = await userService.getByEmail(token.email);
+
+        if (dbUser) {
+          token.userId = dbUser._id;
+          token.exists = true;
+        }
 
         return token;
       }

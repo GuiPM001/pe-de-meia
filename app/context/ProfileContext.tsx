@@ -40,14 +40,14 @@ export const ProfileProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    if (status === "authenticated" && session?.user) {
+    if (status === "authenticated" && session?.user?.exists) {
       fetchProfile();
     }
   }, [status, session]);
 
   const fetchProfile = async () => {
     const response: Profile = await api.get("/user");
-    setProfile(response);
+    if (response) setProfile(response);
   }
 
   const updateProfile = async (profile: Profile) => {
