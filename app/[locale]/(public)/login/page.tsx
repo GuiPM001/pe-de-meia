@@ -43,10 +43,11 @@ export default function Login() {
             <Image
               alt="Pé de meia logo"
               src={logo}
-              width={384}
-              height={188}
+              width={192}
+              height={94}
               className="w-full h-auto"
               priority
+              fetchPriority="high"
             />
           </div>
           <p className="text-gray-500 font-medium text-center text-sm sm:text-base">

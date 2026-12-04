@@ -20,7 +20,7 @@ export default function MonthSelector() {
     if (transactions === null || transactions[0]?.idMonth !== monthSelected.id) {
       getTransactions(monthSelected.id);
     }
-  }, [monthSelected, profile._id, months]);
+  }, [monthSelected, profile?._id, months]);
 
   useEffect(() => {
     const idMonth = new Date(
