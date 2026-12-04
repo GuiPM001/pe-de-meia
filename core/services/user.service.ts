@@ -6,10 +6,10 @@ import { TransactionType } from "../enums/transactionType";
 import { monthService } from "./month.service";
 import { RegisterRequest } from "../types/RegisterRequest";
 import { SupportedLocale, t } from "@/lib/errorHandler";
-import { Transaction } from "../types/Transaction";
-import { getDaysFromMonthId, getDaysInMonth, getPastMonths } from "../utils/date";
-import "@/core/utils/date.extensions";
+import { getDaysInMonth, getPastMonths } from "../utils/date";
 import { isValidObjectId } from "mongoose";
+import { getTodayISO } from "../utils/projection";
+import "@/core/utils/date.extensions";
 
 const create = async (request: RegisterRequest, locale: SupportedLocale) => {
   const { name, email, savingTarget, dailyCost } = request;
@@ -27,7 +27,7 @@ const create = async (request: RegisterRequest, locale: SupportedLocale) => {
     dailyCost,
   });
 
-  await monthService.saveMonthsNewUser(user._id, dailyCost);
+  await monthService.saveMonthsNewUser(user._id);
 
   return user._id.toString();
 };
@@ -79,7 +79,7 @@ const updateDailyCost = async () => {
 
   for (const user of users) {
     await calculateDailyCost(user);
-    await updateFutureMonths(user);
+    await ensureCurrentMonth(user);
   }
 };
 
@@ -95,47 +95,16 @@ const calculateDailyCost = async (user: ProfileDocument) => {
   await user.save();
 }
 
-const updateFutureMonths = async (user: ProfileDocument) => {
-  const idMonth = new Date().toISODateString();
+const ensureCurrentMonth = async (user: ProfileDocument) => {
+  const idMonth = `${getTodayISO().slice(0, 7)}-01`;
+  const idUser = user.id;
 
-  const userMonths = await monthService.getMonthsByIdUser(user._id);
-  
-  const futureMonths = userMonths
-    .filter((month) => month.id >= idMonth)
-    .sort((a, b) => a.id.localeCompare(b.id));
-  
-  const lastMonth = userMonths
-    .filter((month) => month.id < idMonth)
-    .sort((a, b) => b.id.localeCompare(a.id))[0];
+  const months = await monthService.getMonthsByIdUser(idUser);
 
-  let lastBalance = lastMonth?.balance ?? 0;
+  if (months.some((month) => month.id >= idMonth)) return;
 
-  if (!futureMonths.length) {
-    const newMonth = { id: idMonth, idUser: user._id, balance: lastBalance, invested: 0};
-    await monthService.saveMonth(newMonth, "en");
-    
-    futureMonths.push(newMonth);
-  }
-
-  for (const futureMonth of futureMonths) {
-    const qtdDaysMonth = getDaysFromMonthId(futureMonth.id);
-
-    const transactions: Transaction[] = await transactionService.getTransactionsByMonthId(futureMonth.id,  user._id, "en");
-    
-    const totalTransaction = transactions.reduce((acc, v) => {
-      if (v.type === TransactionType.income) 
-        return acc + v.value!;
-      
-      return acc - v.value!;
-    }, 0);
-    
-    const newBalance = (lastBalance + totalTransaction - (user.dailyCost * qtdDaysMonth));
-    
-    await monthService.updateActualMonthBalance(futureMonth.id, user.id, newBalance);
-    
-    lastBalance = newBalance;
-  }
-}
+  await monthService.saveMonth({ id: idMonth, idUser, balance: 0, invested: 0 }, "en");
+};
 
 const getAll = async () => {
   await connectMongo();

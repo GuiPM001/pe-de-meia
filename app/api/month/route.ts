@@ -1,19 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { monthService } from "@/core/services/month.service";
 import { getRequestLocale } from "@/core/utils/locale";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/authOptions";
+import { getAuthenticatedUserId } from "@/core/utils/auth";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    const idUser = session?.user?.id;
-
+    const idUser = await getAuthenticatedUserId(request);
     if (!idUser) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const months = await monthService.getMonthsByIdUser(idUser);
+    const months = await monthService.getProjectedMonthsByIdUser(idUser);
 
     return NextResponse.json(months, { status: 200 });
   } catch (error: unknown) {
@@ -24,9 +21,7 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions);
-    const idUser = session?.user?.id;
-
+    const idUser = await getAuthenticatedUserId(request);
     if (!idUser) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
@@ -36,7 +31,7 @@ export async function POST(request: NextRequest) {
 
     const month = await monthService.saveMonth(
       monthRequest,
-      getRequestLocale(request)
+      getRequestLocale(request),
     );
 
     return NextResponse.json(month, { status: 201 });

@@ -9,6 +9,7 @@ import { useTransaction } from "@/app/context/TransactionContext";
 import { Transaction } from "@/core/types/Transaction";
 import "@/core/utils/date.extensions";
 import { useTranslation } from "react-i18next";
+import { useMonth } from "@/app/context/MonthContext";
 
 interface DeleteTransactionModalProps {
   onClose: () => void;
@@ -22,6 +23,7 @@ export default function DeleteTransactionModal({
   transactionsToDelete,
 }: DeleteTransactionModalProps) {
   const { transactions, setTransactions } = useTransaction();
+  const { getMonths } = useMonth();
   const { t } = useTranslation();
 
   const [loading, setLoading] = useState<boolean>(false);
@@ -39,6 +41,7 @@ export default function DeleteTransactionModal({
         },
       });
 
+      await getMonths();
       filterTransactions();
       setLoading(false);
       onClose();

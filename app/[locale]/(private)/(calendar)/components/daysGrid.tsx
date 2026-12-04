@@ -18,11 +18,18 @@ export default function DaysGrid({
   const { profile } = useProfile();
   const { dayBalances, isToday, isCalculating } = useCalendar();
 
-  useEffect(() => {
-    const today = dayBalances.find((x) => isToday(x));
+useEffect(() => {
+  const sameDay = dayBalances.find(
+    (x) =>
+      x.total !== null &&
+      x.idMonth === selectedDay?.idMonth &&
+      x.day === selectedDay?.day,
+  );
 
-    if (today) setSelectedDay(today);
-  }, [dayBalances]);
+  const nextDay = sameDay ?? dayBalances.find((x) => isToday(x));
+
+  if (nextDay) setSelectedDay(nextDay);
+}, [dayBalances]);
 
   return (
     <div className="grid grid-cols-7 gap-1">

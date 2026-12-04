@@ -2,13 +2,13 @@ import { Month } from "../types/Month";
 import { connectMongo } from "@/core/db/mongodb";
 import { Months } from "@/core/models/months";
 import { User } from "@/core/models/user";
+import { Transactions } from "@/core/models/transactions";
 import { TransactionType } from "../enums/transactionType";
 import { Transaction } from "../types/Transaction";
 import { transactionService } from "./transaction.service";
 import { SupportedLocale, t } from "@/lib/errorHandler";
 import { Profile } from "../types/Profile";
-import { userService } from "./user.service";
-import { getDaysFromMonthId } from "../utils/date";
+import { getTodayISO, projectMonths } from "../utils/projection";
 import "@/core/utils/date.extensions";
 
 const getMonthsByIdUser = async (idUser: string) => {
@@ -24,7 +24,7 @@ const getAllMonthsByIdUser = async (idUser: string): Promise<Month[]> => {
 };
 
 const saveMonth = async (month: Month, locale: SupportedLocale) => {
-  if (month.balance === null || !month.idUser || !month.id)
+  if (!month.idUser || !month.id)
     throw new Error(t(locale, "errors.month.fieldRequired"));
 
   await connectMongo();
@@ -41,34 +41,30 @@ const saveMonth = async (month: Month, locale: SupportedLocale) => {
 
   if (monthRegistered) throw new Error(t(locale, "errors.month.alreadyExist"));
 
-  const updatedMonth = await transactionService.registerRecurrentTransactionsNewMonth(month);
+  const previousMonth = await Months.findOne({
+    idUser: month.idUser,
+    id: { $lt: month.id },
+  }).sort({ id: -1 });
 
-  const qtdDaysInMonth = getDaysFromMonthId(month.id);
-
-  updatedMonth.balance! -= user.dailyCost * qtdDaysInMonth;
+  const updatedMonth = await transactionService.registerRecurrentTransactionsNewMonth({
+    id: month.id,
+    idUser: month.idUser,
+    balance: previousMonth?.balance ?? 0,
+    invested: 0,
+  });
 
   await Months.create(updatedMonth);
   return updatedMonth;
 };
 
-const saveMonthsNewUser = async (idUser: string, dailyCost: number) => {
+const saveMonthsNewUser = async (idUser: string) => {
   await connectMongo();
 
-  const now = new Date().toISODateString();
-  const [year, month, day] = now.split("-").map(Number);
-
-  let actualBalance = 0;
+  const [year, month] = getTodayISO().split("-").map(Number);
 
   for (let i = 0; i < 6; i++) {
-    let qtdDaysInMonth = new Date(year, month + i, 0).getUTCDate();
-
-    if (i === 0)
-      qtdDaysInMonth -= day - 1;
-
-    actualBalance -= dailyCost * qtdDaysInMonth;
-
     const id = new Date(year, month - 1 + i, 1).toISODateString();
-    await Months.create({ idUser, id, balance: actualBalance, invested: 0 });
+    await Months.create({ idUser, id, balance: 0, invested: 0 });
   }
 };
 
@@ -132,23 +128,6 @@ const updateActualMonthBalance = async (
   );
 };
 
-const removeDailyCost = async () => {
-  await connectMongo();
-
-  const users = await userService.getAll();
-  const today = new Date();
-  const actualIdMonth = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1).toISOString().slice(0, 7) + "-01";
-
-  for (const user of users) {
-    const profile = user as Profile;
-
-    await Months.updateMany(
-      { id: { $gte: actualIdMonth }, idUser: profile._id },
-      { $inc: { balance: profile.dailyCost } },
-    );
-  }
-};
-
 const updateBalance = async (updatedMonth: Omit<Month, "invested">) => {
   await connectMongo();
 
@@ -166,6 +145,27 @@ const updateBalance = async (updatedMonth: Omit<Month, "invested">) => {
   }
 };
 
+const getProjectedMonthsByIdUser = async (idUser: string): Promise<Month[]> => {
+  await connectMongo();
+
+  const today = getTodayISO();
+
+  const [months, user, dailyTransactions] = await Promise.all([
+    Months.find({ idUser }).sort({ id: 1 }).lean<Month[]>(),
+    User.findById(idUser).lean<Profile>(),
+    Transactions.find({ idUser, type: TransactionType.daily, date: { $gte: today } })
+      .select("date")
+      .lean<Transaction[]>(),
+  ]);
+
+  return projectMonths(
+    months,
+    dailyTransactions.map((transaction) => transaction.date),
+    user?.dailyCost ?? 0,
+    today,
+  );
+};
+
 export const monthService = {
   saveMonth,
   saveMonthsNewUser,
@@ -174,6 +174,6 @@ export const monthService = {
   updateMonthBalance,
   getMonthById,
   updateActualMonthBalance,
-  removeDailyCost,
+  getProjectedMonthsByIdUser,
   updateBalance
 };

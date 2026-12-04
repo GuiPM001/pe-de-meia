@@ -18,10 +18,7 @@ interface MonthContextProps {
   getMonths: () => Promise<Month[]>;
   monthSelected: Month;
   selectMonth: (idMonth: string) => void;
-  createMonth: (
-    idMonth: string,
-    idUser: string
-  ) => Promise<void>;
+  createMonth: (idMonth: string, idUser: string) => Promise<void>;
   hasPreviousMonth: (year: number, month: number) => boolean;
   hasNextMonth: (year: number, month: number) => boolean;
 }
@@ -40,10 +37,10 @@ const initialState: Month = {
 const MonthContext = createContext<MonthContextProps>({
   months: [],
   monthLoading: "",
-  setMonths: () => { },
+  setMonths: () => {},
   getMonths: () => Promise.resolve([]),
   monthSelected: initialState,
-  selectMonth: () => { },
+  selectMonth: () => {},
   createMonth: () => Promise.resolve(),
   hasPreviousMonth: () => false,
   hasNextMonth: () => false,
@@ -58,14 +55,17 @@ export const MonthProvider = ({ children }: { children: ReactNode }) => {
     const userMonths: Month[] = await api.get(`/month`);
 
     setMonths(userMonths);
+    setMonthSelected(
+      (current) => userMonths.find((x) => x.id === current.id) ?? current,
+    );
     return userMonths;
   };
 
   const fetchMonths = async () => {
     const userMonths = await getMonths();
-    const month = userMonths.find(x => x.id === initialState.id);
+    const month = userMonths.find((x) => x.id === initialState.id);
     if (month) setMonthSelected(month);
-  }
+  };
 
   useEffect(() => {
     fetchMonths();
@@ -77,10 +77,7 @@ export const MonthProvider = ({ children }: { children: ReactNode }) => {
     if (month) setMonthSelected(month);
   };
 
-  const createMonth = async (
-    idMonth: string,
-    idUser: string
-  ) => {
+  const createMonth = async (idMonth: string, idUser: string) => {
     if (monthLoading) return;
 
     setMonthLoading(idMonth);
@@ -117,7 +114,7 @@ export const MonthProvider = ({ children }: { children: ReactNode }) => {
     const nextDate = new Date(year, month, 1);
     return monthExist(nextDate);
   };
-  
+
   const monthExist = (date: Date) => {
     const idMonth = date.toISODateString();
     return months.some((m) => m.id === idMonth);
@@ -134,7 +131,7 @@ export const MonthProvider = ({ children }: { children: ReactNode }) => {
         selectMonth,
         createMonth,
         hasPreviousMonth,
-        hasNextMonth
+        hasNextMonth,
       }}
     >
       {children}
