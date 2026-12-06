@@ -38,8 +38,8 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
     return (
       <section className="mt-4 space-y-2">
         <div className="flex items-center justify-between">
-          <div className="skeleton h-7 w-40 rounded-lg" />
-          <div className="skeleton h-9 w-28 rounded-xl" />
+          <div className="skeleton h-7 w-24 rounded-lg" />
+          <div className="skeleton h-9 w-32 rounded-xl" />
         </div>
 
         <div className="skeleton h-[72px] w-full rounded-2xl" />
