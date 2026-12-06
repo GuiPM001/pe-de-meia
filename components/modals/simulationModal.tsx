@@ -170,9 +170,6 @@ export default function SimulationModal({ onClose, open }: SimulationModalProps)
         )}
 
         <div className="flex gap-6 w-full pt-6">
-          <Button onClick={onClose} variant="ghost">
-            {t("modal.simulation.backHome")}
-          </Button>
           <Button onClick={newSimulation}>
             {t("modal.simulation.newSimulation")}
           </Button>

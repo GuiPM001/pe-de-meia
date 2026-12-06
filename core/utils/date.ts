@@ -16,13 +16,13 @@ export const getMonthNameByDate = (dateString: string) => {
   });
 };
 
-export const getDateName = (day: number, dateString: string) => {
+export const getDateName = (day: number, dateString: string, nameMonth: "long" | "numeric" | "2-digit" | "short" | "narrow" = "long") => {
   const [year, month] = dateString.split("-").map(Number);
   const date = new Date(year, month - 1, day);
 
   return new Date(date).toLocaleString(getLocale(), {
     day: "2-digit",
-    month: "long",
+    month: nameMonth,
   });
 };
 

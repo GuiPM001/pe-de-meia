@@ -62,7 +62,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
     <section className="mt-4 space-y-2">
       <div className="flex items-center justify-between w-full gap-2">
         <h3 className="font-display text-lg font-semibold text-foreground truncate">
-          {getDateName(selectedDay.day, selectedDay.idMonth)}
+          {getDateName(selectedDay.day, selectedDay.idMonth, "short")}
         </h3>
         <div className="flex items-center gap-2 shrink-0">
           <Button onClick={openSimulation} variant="ghost" color="neutral">
@@ -71,7 +71,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
           <Button
             onClick={() => openModal(selectedDay.idMonth, selectedDay.day)}
           >
-            <Plus className="w-4 h-4" /> Transação
+            <Plus className="w-4 h-4" /> {t("daySummary.transaction")}
           </Button>
         </div>
       </div>
