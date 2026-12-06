@@ -45,7 +45,8 @@
     "balance": "Saldo do dia",
     "expected": "Gasto diário previsto",
     "expectedDescription": "Valor previsto para gastar",
-    "simulate": "Simular"
+    "simulate": "Simular",
+    "transaction": "Transação"
   },
   "monthSummary": {
     "balance": "Saldo final do mês",

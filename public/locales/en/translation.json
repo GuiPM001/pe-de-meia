@@ -45,7 +45,8 @@
     "balance": "Daily balance",
     "expected": "Projected daily spending",
     "expectedDescription": "Amount planned for spending",
-    "simulate": "Simulate"
+    "simulate": "Simulate",
+    "transaction": "Transaction"
   },
   "monthSummary": {
     "balance": "Month-end balance",
