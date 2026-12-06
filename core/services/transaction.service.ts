@@ -8,6 +8,7 @@ import { Month } from "../types/Month";
 import { TransactionType } from "../enums/transactionType";
 import { SupportedLocale, t } from "@/lib/errorHandler";
 import "@/core/utils/date.extensions";
+import { getClampedDate } from "../utils/date";
 
 const registerTransaction = async (
   transaction: Transaction,
@@ -58,8 +59,8 @@ const handleRecurrentTransaction = async (
     return {
       ...transaction,
       _id: index === 0 ? transaction.recurrenceId : undefined,
-      idMonth: new Date(Date.UTC(year, indexMonth, 1, 3, 0, 0)).toISODateString(),
-      date: new Date(Date.UTC(year, indexMonth, day, 3, 0, 0)).toISODateString(),
+      idMonth: getClampedDate(year, indexMonth, 1),
+      date: getClampedDate(year, indexMonth, day),
     };
   });
 
@@ -204,7 +205,7 @@ const registerRecurrentTransactionsNewMonth = async (newMonth: Month): Promise<M
 
     t._id = undefined;
     t.idMonth = newMonth.id;
-    t.date = new Date(y, m, d).toISODateString();
+    t.date = getClampedDate(y, m, d);
 
     if (t.type === TransactionType.income) newMonth.balance! += t.value!;
     else newMonth.balance! -= t.value!;

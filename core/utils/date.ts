@@ -72,3 +72,8 @@ export const getPastMonths = (amount: number): string[] =>
     date.setMonth(date.getMonth() - (i + 1));
     return date.toISOString().slice(0, 7) + "-01";
 });
+
+export const getClampedDate = (year: number, monthIndex: number, day: number) => {
+  const lastDay = new Date(year, monthIndex + 1, 0).getDate();
+  return new Date(year, monthIndex, Math.min(day, lastDay)).toISODateString();
+};
