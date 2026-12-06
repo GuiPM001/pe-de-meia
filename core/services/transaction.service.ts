@@ -130,19 +130,17 @@ const getTransactionsByMonthId = async (
 };
 
 const deleteTransaction = async (
-  transactions: Transaction[],
-  deleteRecurrent: boolean
+  transaction: Transaction,
+  deleteRecurrent: boolean,
 ) => {
   await connectMongo();
 
-  for (const transaction of transactions) {
-    if (deleteRecurrent) {
-      await handleRecurrentTransaction(transaction, true);
-      continue;
-    }
-
-    await handleSingleTransaction(transaction, true);
+  if (deleteRecurrent) {
+    await handleRecurrentTransaction(transaction, true);
+    return;
   }
+
+  await handleSingleTransaction(transaction, true);
 };
 
 const updateTransaction = async (

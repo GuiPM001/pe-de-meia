@@ -1,9 +1,30 @@
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import jwt, { JwtPayload } from "jsonwebtoken";
 import { authOptions } from "@/lib/authOptions";
 
-export const getAuthenticatedUserId = async (
+type AuthenticatedHandler = (
+  request: NextRequest,
+  idUser: string,
+) => Promise<NextResponse>;
+
+export const withAuth =
+  (handler: AuthenticatedHandler) => async (request: NextRequest) => {
+    try {
+      const idUser = await getAuthenticatedUserId(request);
+
+      if (!idUser) {
+        return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+      }
+
+      return await handler(request, idUser);
+    } catch (error: unknown) {
+      const errorMessage = (error as Error).message;
+      return NextResponse.json({ message: errorMessage }, { status: 500 });
+    }
+  };
+
+const getAuthenticatedUserId = async (
   request: NextRequest,
 ): Promise<string | null> => {
   const authorization = request.headers.get("authorization");

@@ -10,17 +10,18 @@ import { Transaction } from "@/core/types/Transaction";
 import "@/core/utils/date.extensions";
 import { useTranslation } from "react-i18next";
 import { useMonth } from "@/app/context/MonthContext";
+import { currencyNumber } from "@/core/utils/numberFormat";
 
 interface DeleteTransactionModalProps {
   onClose: () => void;
   open: boolean;
-  transactionsToDelete: Transaction[];
+  transactionToDelete: Transaction;
 }
 
 export default function DeleteTransactionModal({
   onClose,
   open,
-  transactionsToDelete,
+  transactionToDelete,
 }: DeleteTransactionModalProps) {
   const { transactions, setTransactions } = useTransaction();
   const { getMonths } = useMonth();
@@ -36,7 +37,7 @@ export default function DeleteTransactionModal({
 
       await api.delete("/transaction", {
         data: {
-          transactions: transactionsToDelete,
+          transaction: transactionToDelete,
           deleteRecurrent,
         },
       });
@@ -53,47 +54,41 @@ export default function DeleteTransactionModal({
 
   const filterTransactions = () => {
     if (deleteRecurrent) {
-      const idsTransactions = transactionsToDelete.map((t) => t.recurrenceId);
       setTransactions(
-        transactions?.filter((x) => !idsTransactions.includes(x.recurrenceId)) ?? []
+        transactions?.filter((x) => x.recurrenceId !== transactionToDelete.recurrenceId) ?? [],
       );
-    } else {
-      const idsTransactions = transactionsToDelete.map((t) => t._id);
-      setTransactions(
-        transactions?.filter((x) => !idsTransactions.includes(x._id)) ?? []
-      );
+      return;
     }
+    setTransactions(
+      transactions?.filter((x) => x._id !== transactionToDelete._id) ?? [],
+    );
   };
 
   return (
     <ModalContainer open={open} onClose={onClose}>
-      <ModalTitle title={t('modal.deleteTransaction.title')} onClose={onClose} />
+      <ModalTitle
+        title={t("modal.deleteTransaction.title")}
+        onClose={onClose}
+      />
 
       <div className="flex flex-col text-start mb-6">
         <p>
-          {t('modal.deleteTransaction.p1')}
-          <span className="font-bold">
-            {transactionsToDelete.map((t) => t.description).join(" | ")}
-          </span>
+          {t("modal.deleteTransaction.p1")}
+          <span className="font-bold">{transactionToDelete.description}</span>
         </p>
 
         <p>
-          {t('modal.deleteTransaction.p2')}
+          {t("modal.deleteTransaction.p2")}
           <span className="font-bold">
-            R$
-            {transactionsToDelete
-              .reduce((acc, t) => acc + (t.value ?? 0), 0)
-              .toLocaleString("pt-BR", {
-                minimumFractionDigits: 2,
-              })}
+            {currencyNumber(transactionToDelete.value!)}
           </span>
         </p>
       </div>
 
-      {transactionsToDelete.every((t) => t.recurrent) && (
+      {transactionToDelete.recurrent && (
         <div className="flex flex-row gap-6 mb-6 w-2/3">
           <Checkbox
-            label={t('modal.deleteTransaction.recurrent')}
+            label={t("modal.deleteTransaction.recurrent")}
             checked={deleteRecurrent}
             onChange={(e) => setDeleteRecurrent(e.target.checked)}
           />
@@ -105,7 +100,7 @@ export default function DeleteTransactionModal({
         onSave={confirm}
         loading={loading}
         saveDisabled={false}
-        labelSaveButton={t('modal.deleteTransaction.saveButton')}
+        labelSaveButton={t("modal.deleteTransaction.saveButton")}
       />
 
       {error && <span className="text-red-600 text-sm">{error.message}</span>}
