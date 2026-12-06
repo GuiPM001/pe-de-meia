@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  Plus,
-  Clock,
-  Pencil,
-  Trash2,
-} from "lucide-react";
+import { Plus, Calculator, Clock, Pencil, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/button";
 import IconButton from "@/components/ui/iconButton";
@@ -12,6 +7,7 @@ import DeleteTransactionModal from "@/components/modals/deleteTransactionModal";
 
 import { useTranslation } from "react-i18next";
 import { useTransactionModal } from "@/app/context/TransactionModalContext";
+import { useSimulationModal } from "@/app/context/SimulationModalContext";
 import { useProfile } from "@/app/context/ProfileContext";
 
 import { DayBalance } from "@/core/types/DayBalance";
@@ -32,6 +28,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
   const { profile } = useProfile();
 
   const { openModal, openModalFilled } = useTransactionModal();
+  const { openModal: openSimulation } = useSimulationModal();
   const [transactionToDelete, setTransactionToDelete] =
     useState<Transaction | null>(null);
 
@@ -52,17 +49,31 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
     );
   }
 
-  const goalStatus = getGoalStatus(selectedDay.idMonth, selectedDay.total, profile.savingTarget, undefined, undefined, true);
+  const goalStatus = getGoalStatus(
+    selectedDay.idMonth,
+    selectedDay.total,
+    profile.savingTarget,
+    undefined,
+    undefined,
+    true,
+  );
 
   return (
     <section className="mt-4 space-y-2">
-      <div className="flex items-center justify-between w-full">
-        <h3 className="font-display text-lg font-semibold text-foreground min-w-3/5">
+      <div className="flex items-center justify-between w-full gap-2">
+        <h3 className="font-display text-lg font-semibold text-foreground truncate">
           {getDateName(selectedDay.day, selectedDay.idMonth)}
         </h3>
-        <Button onClick={() => openModal(selectedDay.idMonth, selectedDay.day)}>
-          <Plus className="w-4 h-4" /> Transação
-        </Button>
+        <div className="flex items-center gap-2 shrink-0">
+          <Button onClick={openSimulation} variant="ghost" color="neutral">
+            <Calculator className="w-4 h-4" /> {t("daySummary.simulate")}
+          </Button>
+          <Button
+            onClick={() => openModal(selectedDay.idMonth, selectedDay.day)}
+          >
+            <Plus className="w-4 h-4" /> Transação
+          </Button>
+        </div>
       </div>
 
       <div className="bg-card border rounded-2xl p-4">
@@ -72,7 +83,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
         <p
           className={cn(
             getStatusStyles(goalStatus, false),
-            "font-display text-2xl font-bold bg-transparent"
+            "font-display text-2xl font-bold bg-transparent",
           )}
         >
           {currencyNumber(selectedDay.total!)}
@@ -141,11 +152,13 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
         })}
       </ul>
 
-      <DeleteTransactionModal
-        open={transactionToDelete !== null}
-        onClose={() => setTransactionToDelete(null)}
-        transactionsToDelete={transactionToDelete ? [transactionToDelete] : []}
-      />
+      {transactionToDelete !== null && (
+        <DeleteTransactionModal
+          open={transactionToDelete !== null}
+          onClose={() => setTransactionToDelete(null)}
+          transactionToDelete={transactionToDelete}
+        />
+      )}
     </section>
   );
 }

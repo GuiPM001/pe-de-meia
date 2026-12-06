@@ -84,7 +84,8 @@ export default function ProfilePage() {
         <Button
           variant="ghost"
           onClick={() => signOut({ callbackUrl: "/login" })}
-          className="gap-2 text-expense sm:flex-1"
+          className="gap-2 sm:flex-1"
+          color="cancel"
         >
           <LogOut className="h-4 w-4" />
           {t("profilePage.logOut")}

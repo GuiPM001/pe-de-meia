@@ -8,6 +8,7 @@ import { TabNavProvider, useTabNav } from "@/app/context/TabNavContext";
 import { MonthProvider } from "@/app/context/MonthContext";
 import { TransactionProvider } from "@/app/context/TransactionContext";
 import { TransactionModalProvider } from "@/app/context/TransactionModalContext";
+import { SimulationModalProvider } from "@/app/context/SimulationModalContext";
 
 function PrivatePages() {
   const { tab } = useTabNav();
@@ -32,9 +33,11 @@ export default function PrivateLayout() {
     <MonthProvider>
       <TransactionProvider>
         <TransactionModalProvider>
-          <TabNavProvider>
-            <PrivatePages />
-          </TabNavProvider>
+          <SimulationModalProvider>
+            <TabNavProvider>
+              <PrivatePages />
+            </TabNavProvider>
+          </SimulationModalProvider>
         </TransactionModalProvider>
       </TransactionProvider>
     </MonthProvider>

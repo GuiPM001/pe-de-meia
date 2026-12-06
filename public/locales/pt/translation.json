@@ -44,7 +44,8 @@
   "daySummary": {
     "balance": "Saldo do dia",
     "expected": "Gasto diário previsto",
-    "expectedDescription": "Valor previsto para gastar"
+    "expectedDescription": "Valor previsto para gastar",
+    "simulate": "Simular"
   },
   "monthSummary": {
     "balance": "Saldo final do mês",
@@ -103,6 +104,25 @@
       "p2": "Valor total:",
       "recurrent": "Excluir recorrência",
       "saveButton": "Confirmar"
+    },
+    "simulation": {
+      "title": "Simular compra",
+      "value": "Valor",
+      "payment": "Pagamento",
+      "cash": "À vista",
+      "date": "Data da compra ou da 1ª parcela",
+      "simulate": "Simular",
+      "result": "Resultado da simulação",
+      "summaryCash": "{{value}} à vista",
+      "summaryInstallments_one": "{{count}}x de {{value}}",
+      "summaryInstallments_other": "{{count}}x de {{value}}",
+      "lowestBalance": "Menor saldo de cada mês, considerando a compra",
+      "withoutPurchase": "Sem a compra:",
+      "empty": "Não há meses futuros cadastrados para simular.",
+      "uncovered_one": "{{count}} parcela cai depois do último mês cadastrado e não aparece na lista.",
+      "uncovered_other": "{{count}} parcelas caem depois do último mês cadastrado e não aparecem na lista.",
+      "newSimulation": "Nova simulação",
+      "backHome": "Voltar ao início"
     }
   },
   "login": {
@@ -135,6 +155,10 @@
     },
     "transaction": {
       "fieldRequired": "Preencha todos os campos para cadastrar uma transação"
+    },
+    "simulation": {
+      "fieldRequired": "Informe o valor e a data da simulação",
+      "pastDate": "A data não pode ser anterior a hoje"
     }
   }
 }

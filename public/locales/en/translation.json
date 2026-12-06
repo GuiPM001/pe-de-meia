@@ -44,7 +44,8 @@
   "daySummary": {
     "balance": "Daily balance",
     "expected": "Projected daily spending",
-    "expectedDescription": "Amount planned for spending"
+    "expectedDescription": "Amount planned for spending",
+    "simulate": "Simulate"
   },
   "monthSummary": {
     "balance": "Month-end balance",
@@ -103,6 +104,25 @@
       "p2": "Total amount:",
       "recurrent": "Delete recurring transactions",
       "saveButton": "Confirm"
+    },
+    "simulation": {
+      "title": "Simulate purchase",
+      "value": "Amount",
+      "payment": "Payment",
+      "cash": "In full",
+      "date": "Purchase date or 1st installment",
+      "simulate": "Simulate",
+      "result": "Simulation result",
+      "summaryCash": "{{value}} in full",
+      "summaryInstallments_one": "{{count}}x of {{value}}",
+      "summaryInstallments_other": "{{count}}x of {{value}}",
+      "lowestBalance": "Lowest balance of each month, including the purchase",
+      "withoutPurchase": "Without the purchase:",
+      "empty": "There are no future months registered to simulate.",
+      "uncovered_one": "{{count}} installment falls after the last registered month and is not listed.",
+      "uncovered_other": "{{count}} installments fall after the last registered month and are not listed.",
+      "newSimulation": "New simulation",
+      "backHome": "Back to start"
     }
   },
   "login": {
@@ -135,6 +155,10 @@
     },
     "transaction": {
       "fieldRequired": "Fill in all fields to register a transaction"
+    },
+    "simulation": {
+      "fieldRequired": "Enter the amount and date of the simulation",
+      "pastDate": "The date cannot be earlier than today"
     }
   }
 }
