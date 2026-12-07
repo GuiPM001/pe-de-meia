@@ -8,16 +8,16 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 export default function Button(props: ButtonProps) {
   const getColors = () => {
     if (props.color === "cancel")
-      return "text-red-600 bg-red-600 hover:bg-red-600 hover:text-white border-red-600";
+      return "text-red-600 bg-red-600 hover:bg-red-600 hover:text-white";
 
     if (props.color === "neutral")
-      return "text-muted-foreground bg-transparent"
+      return "text-muted-foreground bg-transparent border"
       
-    return "text-primary bg-gradient-primary hover:bg-primary-dark hover:text-white border-primary";
+    return "text-primary bg-gradient-primary hover:bg-primary-dark hover:text-white";
   };
 
   const getVariant = () => {
-    if (props.variant === "ghost") return "bg-transparent bg-none border";
+    if (props.variant === "ghost") return "bg-transparent bg-none";
 
     return "text-white border-none";
   };

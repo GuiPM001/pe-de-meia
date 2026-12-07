@@ -8,7 +8,7 @@ export default function Label(props: LabelProps) {
   return (
     <label
       className={`
-        mb-1 text-muted-foreground text-sm
+        text-sidebar-foreground text-sm
         ${props.error ? "text-red-600" : ""}
       `}
       {...props}
