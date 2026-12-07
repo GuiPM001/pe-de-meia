@@ -3,6 +3,7 @@ import { Plus, Calculator, Clock, Pencil, Trash2 } from "lucide-react";
 
 import Button from "@/components/ui/button";
 import IconButton from "@/components/ui/iconButton";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import DeleteTransactionModal from "@/components/modals/deleteTransactionModal";
 
 import { useTranslation } from "react-i18next";
@@ -27,7 +28,11 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
   const { t } = useTranslation();
   const { profile } = useProfile();
 
-  const { openModal, openModalFilled } = useTransactionModal();
+  const {
+    open: isTransactionModalOpen,
+    openModal,
+    openModalFilled,
+  } = useTransactionModal();
   const { openModal: openSimulation } = useSimulationModal();
   const [transactionToDelete, setTransactionToDelete] =
     useState<Transaction | null>(null);
@@ -86,7 +91,10 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
             "font-display text-2xl font-bold bg-transparent",
           )}
         >
-          {currencyNumber(selectedDay.total!)}
+          <AnimatedCurrency
+            value={selectedDay.total!}
+            hold={isTransactionModalOpen || transactionToDelete !== null}
+          />
         </p>
       </div>
 
