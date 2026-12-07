@@ -9,7 +9,7 @@ import LoadingSpinner from "@/components/ui/loadingSpinner";
 import Button from "@/components/ui/button";
 import CurrencyInput from "@/components/ui/currencyInput";
 import Input from "@/components/ui/input";
-import { LogOut } from "lucide-react";
+import { LogOut, User } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 export default function ProfilePage() {
@@ -22,7 +22,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     setForm(profile);
-  }, [profile])
+  }, [profile]);
 
   const handleForm = (value: string | number, name: string) => {
     setForm({
@@ -46,13 +46,20 @@ export default function ProfilePage() {
 
   return (
     <>
-      <header className="flex items-center justify-between">
+      <header className="flex items-center gap-3">
+        <div className="bg-gradient-primary rounded-2xl text-white p-3">
+          <User size={30} />
+        </div>
+        <div className="flex flex-col">
+
         <h1 className="font-display text-2xl font-bold">
           {t("profilePage.title")}
         </h1>
+        <h2>{t("profilePage.subtitle")}</h2>
+        </div>
       </header>
 
-      <div className="flex flex-col gap-6 mt-6">
+      <div className="bg-white w-full rounded-2xl border border-gray-200 p-4 shadow-sm flex flex-col gap-6 mt-6">
         <Input
           label={t("profilePage.name")}
           value={form.name}
@@ -73,8 +80,7 @@ export default function ProfilePage() {
           onValueChange={(floatValue) => handleForm(floatValue, "dailyCost")}
           disabled
         />
-      </div>
-      <div className="flex flex-col gap-3 mt-8">
+      <div className="flex flex-col gap-3 mt-3">
         <Button
           onClick={onSave}
           disabled={!form.name || !form.savingTarget || loading}
@@ -87,9 +93,10 @@ export default function ProfilePage() {
           className="gap-2 sm:flex-1"
           color="cancel"
         >
-          <LogOut className="h-4 w-4" />
+          <LogOut size={16} className="mr-2" />
           {t("profilePage.logOut")}
         </Button>
+      </div>
       </div>
       {error && <span className="text-red-600 text-sm">{error.message}</span>}
     </>

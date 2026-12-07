@@ -97,7 +97,8 @@
       "yellow": "Balance is below the set goal"
     },
     "profile": {
-      "title": "Profile"
+      "title": "Profile",
+      "subtitle": "Your information and preferences"
     },
     "deleteTransaction": {
       "title": "Delete transaction",

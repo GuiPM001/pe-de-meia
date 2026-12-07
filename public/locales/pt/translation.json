@@ -13,7 +13,8 @@
     "title": "Finanças"
   },
   "profilePage": {
-    "title": "Configurações do perfil",
+    "title": "Perfil",
+    "subtitle": "Suas informações e preferências",
     "name": "Nome",
     "email": "E-mail",
     "savingTarget": "Meta de economia mensal",
