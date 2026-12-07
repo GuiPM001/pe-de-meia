@@ -64,7 +64,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
   );
 
   return (
-    <section className="mt-4 space-y-2">
+    <section className="mt-6 space-y-2">
       <div className="flex items-center justify-between w-full gap-2">
         <h3 className="font-display text-lg font-semibold text-foreground truncate">
           {getDateName(selectedDay.day, selectedDay.idMonth, "short")}
