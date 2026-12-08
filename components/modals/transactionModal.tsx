@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import Input from "../ui/input";
 import CurrencyInput from "../ui/currencyInput";
 import { TransactionType } from "@/core/enums/transactionType";
-import Select from "../ui/select";
 import Checkbox from "../ui/checkbox";
 import { Transaction } from "@/core/types/Transaction";
 import ModalContainer from "./modalContainer";
@@ -13,6 +12,11 @@ import { api } from "@/core/services/api";
 import { useTransaction } from "@/app/context/TransactionContext";
 import { useTranslation } from "react-i18next";
 import { useMonth } from "@/app/context/MonthContext";
+import { useTag } from "@/app/context/TagContext";
+import { NewTag } from "@/core/types/Tag";
+import TagPicker from "@/components/ui/tagPicker";
+import TransactionTypeSelector from "../transactionTypeSelector";
+import { findTagByName } from "@/core/utils/tag";
 import "@/core/utils/date.extensions";
 
 export interface TransactionModalProps {
@@ -32,6 +36,7 @@ export default function TransactionModal({
 }: TransactionModalProps) {
   const { transactions, setTransactions } = useTransaction();
   const { getMonths } = useMonth();
+  const { tags, saveTag } = useTag();
   const { t } = useTranslation();
 
   const initialState = useMemo(() => {
@@ -50,6 +55,7 @@ export default function TransactionModal({
       idUser: "",
       idMonth,
       recurrenceId: null,
+      idTag: null,
       _id: undefined,
     };
   }, [idMonth, day]);
@@ -57,10 +63,13 @@ export default function TransactionModal({
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<ErrorResponse | null>(null);
   const [form, setForm] = useState<Transaction>(transaction ?? initialState);
+  const [tagDraft, setTagDraft] = useState<NewTag | null | undefined>();
 
   useEffect(() => {
     setForm(transaction ?? initialState);
-  }, [transaction, initialState]);
+    setTagDraft(undefined);
+    setError(null);
+  }, [open, transaction, initialState]);
 
   const handleForm = (
     value: string | boolean | number | TransactionType,
@@ -70,6 +79,28 @@ export default function TransactionModal({
       ...form,
       [name]: value,
     });
+  };
+
+  const handleType = (type: TransactionType) => {
+    const canRecur =
+      type !== TransactionType.daily && type !== TransactionType.investment;
+
+    setForm({ ...form, type, recurrent: canRecur && form.recurrent });
+  };
+
+  const currentTag = tags.find((tag) => tag._id === form.idTag);
+  const selectedTag = tagDraft === undefined ? currentTag ?? null : tagDraft;
+
+  const getIdTag = async () => {
+    if (tagDraft === undefined) return form.idTag ?? null;
+    if (!tagDraft?.name.trim()) return null;
+
+    const existing = findTagByName(tags, tagDraft.name);
+    if (existing?.color === tagDraft.color) return existing._id!;
+
+    const name = existing?.name ?? tagDraft.name;
+
+    return (await saveTag({ ...tagDraft, name }))._id!;
   };
 
   const handleDateChange = (value: string) => {
@@ -92,6 +123,7 @@ export default function TransactionModal({
       const newTransaction = {
         ...form,
         type: parseInt(form.type.toString()),
+        idTag: await getIdTag(),
       };
 
       const response: Transaction = await api.post("/transaction", newTransaction);
@@ -112,7 +144,10 @@ export default function TransactionModal({
     try {
       setLoading(true);
 
-      const response: Transaction = await api.put("/transaction", form);
+      const response: Transaction = await api.put("/transaction", {
+        ...form,
+        idTag: await getIdTag(),
+      });
       const newTransactions = transactions?.filter(t => t._id !== response._id) ?? [];
 
       await getMonths();
@@ -133,53 +168,53 @@ export default function TransactionModal({
   };
 
   return (
-    <ModalContainer open={open} onClose={onClose}>
+    <ModalContainer open={open} onClose={closeModal}>
       <ModalTitle
         title={`${!!transaction ? t('modal.transaction.edit') : t('modal.transaction.register')}`}
-        onClose={onClose}
+        onClose={closeModal}
       />
 
-      <div className="flex flex-row gap-3 mb-4 lg:gap-6 lg:mb-6">
+      <div className="flex flex-col gap-4">
+        <TransactionTypeSelector
+          value={form.type}
+          disabled={!!transaction}
+          onChange={handleType}
+        />
+
         <Input
           label={t('modal.transaction.description')}
           value={form.description}
           onChange={(e) => handleForm(e.target.value, "description")}
         />
-        <Input
-          label={t('modal.transaction.date')}
-          value={form.date}
-          type="date"
-          onChange={(e) => handleDateChange(e.target.value)}
-        />
-      </div>
 
-      <div className="flex flex-row gap-3 mb-4 lg:gap-6 lg:mb-6">
-        <CurrencyInput
-          label={t('modal.transaction.value')}
-          value={form.value}
-          onValueChange={(floatValue) => handleForm(floatValue, "value")}
-        />
-        <Select
-          label={t('modal.transaction.type')}
-          value={form.type == TransactionType.fixedExpense ? TransactionType.expense : form.type}
-          onChange={(e) => handleForm(e.target.value, "type")}
-          disabled={!!transaction}
-          options={[
-            { label: t('transactionType.income'), value: TransactionType.income },
-            { label: t('transactionType.expense'), value: TransactionType.expense },
-            { label: t('transactionType.daily'), value: TransactionType.daily },
-            { label: t('transactionType.investment'), value: TransactionType.investment },
-          ]}
-        />
-      </div>
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 lg:gap-6">
+          <div className="min-w-0">
+            <CurrencyInput
+              label={t('modal.transaction.value')}
+              value={form.value}
+              onValueChange={(floatValue) => handleForm(floatValue, "value")}
+            />
+          </div>
+          <div className="min-w-0">
+            <Input
+              label={t('modal.transaction.date')}
+              value={form.date}
+              type="date"
+              onChange={(e) => handleDateChange(e.target.value)}
+            />
+          </div>
+        </div>
 
-      <div className="flex flex-row gap-3 mb-2 lg:gap-6 lg:mb-6 w-1/3">
-        <Checkbox
-          label={t('modal.transaction.recurrent')}
-          checked={form.recurrent}
-          disabled={!!transaction || form.type == TransactionType.investment || form.type == TransactionType.daily}
-          onChange={(e) => handleForm(e.target.checked, "recurrent")}
-        />
+        <TagPicker tags={tags} value={selectedTag} onChange={setTagDraft} />
+
+        <div className="w-fit">
+          <Checkbox
+            label={t('modal.transaction.recurrent')}
+            checked={form.recurrent}
+            disabled={!!transaction || form.type == TransactionType.investment || form.type == TransactionType.daily}
+            onChange={(e) => handleForm(e.target.checked, "recurrent")}
+          />
+        </div>
       </div>
 
       <ModalActions

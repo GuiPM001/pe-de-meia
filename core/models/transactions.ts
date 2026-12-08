@@ -29,6 +29,10 @@ const UserSchema = new Schema({
     },
      recurrenceId: {
         type: String,
+    },
+    idTag: {
+        type: String,
+        default: null
     }
 })
 

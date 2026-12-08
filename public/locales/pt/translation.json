@@ -52,6 +52,12 @@
   "monthSummary": {
     "balance": "Saldo final do mês",
     "transactionTotals": "Totais das transações",
+    "tagTotals": {
+      "title": "Total por tag",
+      "empty": "Nenhuma transação com tag neste mês.",
+      "count_one": "{{count}} transação",
+      "count_other": "{{count}} transações"
+    },
     "dailyPlan": {
       "title": "Planejamento diário",
       "label": "Previsto",
@@ -84,12 +90,20 @@
     },
     "transaction": {
       "edit": "Editar transação",
-      "register": "Salvar transação",
+      "register": "Nova transação",
       "description": "Descrição",
       "date": "Data",
       "value": "Valor",
       "type": "Tipo",
-      "recurrent": "Recorrente"
+      "recurrent": "Recorrente",
+      "tag": "Tag",
+      "optional": "opcional",
+      "tagPlaceholder": "Buscar ou criar",
+      "tagColor": "Cor da tag",
+      "showTags": "Ver tags",
+      "createTag": "Criar “{{name}}”",
+      "tagColorHint": "A cor muda em todas as transações com essa tag.",
+      "clearTag": "Remover tag"
     },
     "info": {
       "title": "Informações",
@@ -157,6 +171,9 @@
     },
     "transaction": {
       "fieldRequired": "Preencha todos os campos para cadastrar uma transação"
+    },
+    "tag": {
+      "invalid": "Informe um nome de até 30 caracteres e uma cor para a tag"
     },
     "simulation": {
       "fieldRequired": "Informe o valor e a data da simulação",

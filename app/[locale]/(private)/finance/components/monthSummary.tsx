@@ -9,6 +9,7 @@ import { CostOfLivingCard } from "./cards/costOfLivingCard";
 import { DailyPlanningCard } from "./cards/dailyPlanningCard";
 import { InvestmentsCard } from "./cards/investmentsCard";
 import { TransactionTotals } from "./transactionTotals";
+import { TagTotals } from "./tagTotals";
 
 export default function MonthSummary() {
   const { monthSelected } = useMonth();
@@ -30,6 +31,7 @@ export default function MonthSummary() {
       <CostOfLivingCard />
       <InvestmentsCard />
       <TransactionTotals />
+      <TagTotals />
     </div>
   );
 }

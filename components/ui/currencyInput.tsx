@@ -34,7 +34,7 @@ export default function CurrencyInput(props: CurrencyInputProps) {
 
         <NumberFormatBase
           id={props.label}
-          className={`${INPUT_CLASSNAME} rounded-l-none`}
+          className={`${INPUT_CLASSNAME} min-w-0 rounded-l-none`}
           inputMode="numeric"
           type="text"
           value={valueInCents}

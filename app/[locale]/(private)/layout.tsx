@@ -9,6 +9,7 @@ import { MonthProvider } from "@/app/context/MonthContext";
 import { TransactionProvider } from "@/app/context/TransactionContext";
 import { TransactionModalProvider } from "@/app/context/TransactionModalContext";
 import { SimulationModalProvider } from "@/app/context/SimulationModalContext";
+import { TagProvider } from "@/app/context/TagContext";
 
 function PrivatePages() {
   const { tab } = useTabNav();
@@ -32,13 +33,15 @@ export default function PrivateLayout() {
   return (
     <MonthProvider>
       <TransactionProvider>
-        <TransactionModalProvider>
-          <SimulationModalProvider>
-            <TabNavProvider>
-              <PrivatePages />
-            </TabNavProvider>
-          </SimulationModalProvider>
-        </TransactionModalProvider>
+        <TagProvider>
+          <TransactionModalProvider>
+            <SimulationModalProvider>
+              <TabNavProvider>
+                <PrivatePages />
+              </TabNavProvider>
+            </SimulationModalProvider>
+          </TransactionModalProvider>
+        </TagProvider>
       </TransactionProvider>
     </MonthProvider>
   );

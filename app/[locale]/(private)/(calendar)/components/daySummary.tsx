@@ -5,11 +5,13 @@ import Button from "@/components/ui/button";
 import IconButton from "@/components/ui/iconButton";
 import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import DeleteTransactionModal from "@/components/modals/deleteTransactionModal";
+import TagChip from "@/components/ui/tagChip";
 
 import { useTranslation } from "react-i18next";
 import { useTransactionModal } from "@/app/context/TransactionModalContext";
 import { useSimulationModal } from "@/app/context/SimulationModalContext";
 import { useProfile } from "@/app/context/ProfileContext";
+import { useTag } from "@/app/context/TagContext";
 
 import { DayBalance } from "@/core/types/DayBalance";
 import { Transaction } from "@/core/types/Transaction";
@@ -27,6 +29,7 @@ interface DaySummaryProps {
 export default function DaySummary({ selectedDay }: DaySummaryProps) {
   const { t } = useTranslation();
   const { profile } = useProfile();
+  const { tags } = useTag();
 
   const {
     open: isTransactionModalOpen,
@@ -120,6 +123,7 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
 
         {selectedDay.transactions.map((t) => {
           const { icon: Icon, cls } = transactionProps[t.type];
+          const tag = tags.find((tag) => tag._id === t.idTag);
           return (
             <li key={t._id} className="group flex items-center gap-3 p-4">
               <div
@@ -134,9 +138,12 @@ export default function DaySummary({ selectedDay }: DaySummaryProps) {
                 <p className="text-sm font-medium text-foreground truncate">
                   {t.description}
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  {transactionProps[t.type].label}
-                </p>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <p className="text-xs text-muted-foreground">
+                    {transactionProps[t.type].label}
+                  </p>
+                  {tag && <TagChip name={tag.name} color={tag.color} />}
+                </div>
               </div>
               <span className="text-sm font-semibold">
                 {currencyNumber(t.value!)}

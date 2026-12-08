@@ -157,6 +157,7 @@ const updateTransaction = async (
   const originalTransaction = await Transactions.findById(transaction._id);
 
   await Transactions.updateOne({ _id: transaction._id }, { $set: transaction });
+  await updateTagOfNextRecurrences(originalTransaction, transaction);
 
   await updateBalanceValue(
     { ...transaction, value: -(originalTransaction.value - transaction.value!) },
@@ -164,6 +165,24 @@ const updateTransaction = async (
   );
 
   return transaction;
+};
+
+const updateTagOfNextRecurrences = async (
+  original: Transaction,
+  updated: Transaction
+) => {
+  const idTag = updated.idTag ?? null;
+
+  if (!original.recurrenceId || (original.idTag ?? null) === idTag) return;
+
+  await Transactions.updateMany(
+    {
+      idUser: updated.idUser,
+      recurrenceId: original.recurrenceId,
+      idMonth: { $gt: original.idMonth },
+    },
+    { $set: { idTag } }
+  );
 };
 
 const getPreviousRecurrentTransactions = async (

@@ -51,6 +51,12 @@
   "monthSummary": {
     "balance": "Month-end balance",
     "transactionTotals": "Transaction totals",
+    "tagTotals": {
+      "title": "Totals by tag",
+      "empty": "No tagged transactions this month.",
+      "count_one": "{{count}} transaction",
+      "count_other": "{{count}} transactions"
+    },
     "dailyPlan": {
       "title": "Daily plan",
       "label": "Planned",
@@ -83,12 +89,20 @@
     },
     "transaction": {
       "edit": "Edit transaction",
-      "register": "Save transaction",
+      "register": "New transaction",
       "description": "Description",
       "date": "Date",
       "value": "Amount",
       "type": "Type",
-      "recurrent": "Recurring"
+      "recurrent": "Recurring",
+      "tag": "Tag",
+      "optional": "optional",
+      "tagPlaceholder": "Search or create",
+      "tagColor": "Tag color",
+      "showTags": "Show tags",
+      "createTag": "Create “{{name}}”",
+      "tagColorHint": "The color changes on every transaction with this tag.",
+      "clearTag": "Remove tag"
     },
     "info": {
       "title": "Information",
@@ -157,6 +171,9 @@
     },
     "transaction": {
       "fieldRequired": "Fill in all fields to register a transaction"
+    },
+    "tag": {
+      "invalid": "Enter a name of up to 30 characters and a color for the tag"
     },
     "simulation": {
       "fieldRequired": "Enter the amount and date of the simulation",

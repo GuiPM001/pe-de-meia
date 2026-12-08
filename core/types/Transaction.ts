@@ -10,4 +10,5 @@ export type Transaction = {
   idUser: string;
   idMonth: string;
   recurrenceId: string | null;
+  idTag?: string | null;
 };

@@ -9,7 +9,7 @@ interface ModalTitleProps {
 
 export default function ModalTitle({ title, onClose }: ModalTitleProps) {
   return (
-    <div className="flex flex-row justify-between items-center mb-8">
+    <div className="flex flex-row justify-between items-center mb-6">
       <h3 className="text-2xl font-bold">{title}</h3>
 
       <IconButton onClick={onClose}>
