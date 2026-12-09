@@ -64,7 +64,7 @@ const TabBar = () => {
                     className="absolute inset-0 rounded-xl bg-gradient-primary shadow-card"
                     transition={
                       reduceMotion
-                        ? { duration: 20000 }
+                        ? { duration: 0 }
                         : { type: "spring", stiffness: 400, damping: 28 }
                     }
                   />
