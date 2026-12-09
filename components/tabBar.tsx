@@ -71,7 +71,7 @@ const TabBar = () => {
                 )}
                 <Icon
                   className={cn(
-                    "relative transition-all duration-200",
+                    "relative",
                     isActive ? "h-6 w-6" : "h-5 w-5",
                   )}
                   strokeWidth={isActive ? 2.6 : 1.8}
