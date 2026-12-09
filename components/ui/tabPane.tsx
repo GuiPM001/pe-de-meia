@@ -25,7 +25,7 @@ export default function TabPane({ active, direction, children }: TabPaneProps) {
     const controls = animate(
       ref.current,
       { opacity: [0, 1], x: [direction * OFFSET_PX, 0] },
-      { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+      { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
     );
 
     return () => controls.stop();

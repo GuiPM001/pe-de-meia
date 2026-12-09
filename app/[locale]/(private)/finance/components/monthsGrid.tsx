@@ -88,7 +88,7 @@ export default function MonthsGrid({ year }: MonthsGridProps) {
                 selectMonth(stats.idMonth);
               }}
               className={cn(
-                "flex flex-col justify-center items-center gap-1.5 py-3 rounded-lg border border-transparent",
+                "flex flex-col justify-center items-center gap-1.5 py-3 rounded-lg border border-transparent transition-all duration-200",
                 getButtonClass(stats, selected),
               )}
             >
