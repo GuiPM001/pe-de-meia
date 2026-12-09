@@ -4,6 +4,7 @@ import { TrendingUp } from "lucide-react";
 import { useMonth } from "@/app/context/MonthContext";
 import { useProfile } from "@/app/context/ProfileContext";
 import { currencyNumber } from "@/core/utils/numberFormat";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import { SummarySection } from "../summarySection";
 import ProgressBar from "@/components/ui/progressBar";
 
@@ -35,7 +36,7 @@ export function InvestmentsCard() {
             </p>
           </div>
           <p className="shrink-0 font-display text-lg font-bold tabular-nums">
-            {currencyNumber(invested)}
+            <AnimatedCurrency value={invested} />
           </p>
         </div>
         <div className="mt-3">

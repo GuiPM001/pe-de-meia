@@ -3,8 +3,7 @@ import { House } from "lucide-react";
 import { useMonth } from "@/app/context/MonthContext";
 import { useProfile } from "@/app/context/ProfileContext";
 import { TransactionType } from "@/core/enums/transactionType";
-import { currencyNumber } from "@/core/utils/numberFormat";
-import { Skeleton } from "@/components/ui/skeleton";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import { SummarySection } from "../summarySection";
 import { useMonthSummary } from "../../hooks/useMonthSummary";
 import { useTranslation } from "next-i18next";
@@ -35,13 +34,9 @@ export function CostOfLivingCard() {
           {t(`${T}.legend`)}
           </p>
         </div>
-        {isLoading ? (
-          <Skeleton className="h-7 w-24 rounded-lg" />
-        ) : (
-          <p className="shrink-0 font-display text-lg font-bold tabular-nums">
-            {currencyNumber(costOfLiving)}
-          </p>
-        )}
+        <p className="shrink-0 font-display text-lg font-bold tabular-nums">
+          <AnimatedCurrency value={costOfLiving} loading={isLoading} />
+        </p>
       </div>
     </SummarySection>
   );

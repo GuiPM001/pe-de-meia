@@ -6,7 +6,7 @@ import { useProfile } from "@/app/context/ProfileContext";
 import { TransactionType } from "@/core/enums/transactionType";
 import { cn } from "@/lib/utils";
 import { currencyNumber } from "@/core/utils/numberFormat";
-import { Skeleton } from "@/components/ui/skeleton";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import { SummarySection } from "../summarySection";
 import { useMonthSummary } from "../../hooks/useMonthSummary";
 
@@ -42,13 +42,9 @@ export function DailyPlanningCard() {
               <Gauge className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
               {t(`${T}.averageSpent`)}
             </p>
-            {isLoading ? (
-              <Skeleton className="mt-1.5 h-8 w-28 rounded-lg" />
-            ) : (
-              <p className={cn("mt-1 font-display text-2xl font-bold tabular-nums", deltaColor)}>
-                {currencyNumber(dailyAverage)}
-              </p>
-            )}
+            <p className={cn("mt-1 font-display text-2xl font-bold tabular-nums", deltaColor)}>
+              <AnimatedCurrency value={dailyAverage} loading={isLoading} />
+            </p>
           </div>
           <span className="shrink-0 rounded-md border border-gray-500/25 bg-gray-500/15 px-2 py-1 text-[11px] font-semibold text-gray-500">
             {t(`${T}.label`)} {currencyNumber(dailyCost)}

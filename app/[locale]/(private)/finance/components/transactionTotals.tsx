@@ -2,8 +2,7 @@ import React from "react";
 import { useTranslation } from "react-i18next";
 import { getTransactionProps } from "@/core/constants/transactionProps";
 import { cn } from "@/lib/utils";
-import { currencyNumber } from "@/core/utils/numberFormat";
-import { Skeleton } from "@/components/ui/skeleton";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import { SummarySection } from "./summarySection";
 import { useMonthSummary } from "../hooks/useMonthSummary";
 
@@ -35,13 +34,12 @@ export function TransactionTotals() {
               </span>
               {label}
             </div>
-            {isLoading ? (
-              <Skeleton className="h-5 w-20 rounded-md" />
-            ) : (
-              <span className="text-sm font-semibold tabular-nums">
-                {currencyNumber(totalsByType[Number(type)] ?? 0)}
-              </span>
-            )}
+            <span className="text-sm font-semibold tabular-nums">
+              <AnimatedCurrency
+                value={totalsByType[Number(type)] ?? 0}
+                loading={isLoading}
+              />
+            </span>
           </div>
         ))}
       </div>

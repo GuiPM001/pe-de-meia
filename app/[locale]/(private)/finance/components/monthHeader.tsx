@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useMonth } from "@/app/context/MonthContext";
 import { useProfile } from "@/app/context/ProfileContext";
 import { cn } from "@/lib/utils";
-import { currencyNumber } from "@/core/utils/numberFormat";
+import AnimatedCurrency from "@/components/ui/animatedCurrency";
 import { getMonthNameByDate } from "@/core/utils/date";
 import {
   getGoalStatus,
@@ -53,7 +53,7 @@ export function MonthHeader() {
           "mt-1 mb-1 font-display text-3xl font-bold tabular-nums bg-transparent",
         )}
       >
-        {currencyNumber(monthSelected.balance!)}
+        <AnimatedCurrency value={monthSelected.balance!} />
       </p>
     </section>
   );

@@ -8,6 +8,12 @@ import { cn } from "@/lib/utils";
 interface AnimatedCurrencyProps {
   value: number;
   hold?: boolean;
+  /**
+   * Enquanto true, mostra um skeleton por cima e congela o valor exibido.
+   * O componente continua montado, então ao terminar de carregar a animação
+   * parte do valor anterior (ex.: troca de mês na tela de finanças).
+   */
+  loading?: boolean;
   className?: string;
   format?: (value: number) => string;
 }
@@ -15,6 +21,7 @@ interface AnimatedCurrencyProps {
 export default function AnimatedCurrency({
   value,
   hold = false,
+  loading = false,
   className,
   format = currencyNumber,
 }: AnimatedCurrencyProps) {
@@ -28,7 +35,7 @@ export default function AnimatedCurrency({
       setDisplay(n);
     };
 
-    if (hold) return;
+    if (hold || loading) return;
 
     if (reduceMotion || displayRef.current === value) {
       show(value);
@@ -41,9 +48,14 @@ export default function AnimatedCurrency({
     });
 
     return () => controls.stop();
-  }, [value, hold, reduceMotion]);
+  }, [value, hold, loading, reduceMotion]);
 
   return (
-    <span className={cn("tabular-nums", className)}>{format(display)}</span>
+    <span
+      className={cn("tabular-nums", loading && "relative inline-block", className)}
+    >
+      <span className={loading ? "invisible" : undefined}>{format(display)}</span>
+      {loading && <span className="skeleton absolute inset-0 rounded-md" />}
+    </span>
   );
 }
