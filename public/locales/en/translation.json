@@ -72,8 +72,7 @@
     },
     "costOfLiving": {
       "title": "Cost of living",
-      "label": "Monthly total",
-      "legend": "Fixed expenses + actual daily spending + projected spending for future days"
+      "label": "Monthly total"
     },
     "investments": {
       "title": "Investments",

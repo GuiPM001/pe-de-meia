@@ -73,8 +73,7 @@
     },
     "costOfLiving": {
       "title": "Custo de vida",
-      "label": "Total do mês",
-      "legend": "Despesas fixas + gastos diários realizados + previsão para os dias futuros"
+      "label": "Total do mês"
     },
     "investments": {
       "title": "Investimentos",
