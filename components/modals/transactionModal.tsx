@@ -187,7 +187,7 @@ export default function TransactionModal({
           onChange={(e) => handleForm(e.target.value, "description")}
         />
 
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 lg:gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 lg:gap-6 items-end">
           <div className="min-w-0">
             <CurrencyInput
               label={t('modal.transaction.value')}
